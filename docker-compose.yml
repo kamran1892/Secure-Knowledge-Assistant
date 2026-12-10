@@ -1,0 +1,19 @@
+services:
+  assistant:
+    build: .
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      HOST: 0.0.0.0
+      PORT: "3000"
+    volumes:
+      - ./data/sample_docs:/app/data/sample_docs:ro
+      - ./logs:/app/logs
+      - ./data/index:/app/data/index
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 10

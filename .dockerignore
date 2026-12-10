@@ -1,0 +1,14 @@
+node_modules
+dist
+logs
+data/index
+.git
+.agents
+.bob
+.claude
+skills
+*.md
+!README.md
+.env
+.env.*
+!.env.example
